@@ -5,7 +5,12 @@ import {
   BADGE_TEXT,
   getBadgeMetrics,
 } from './badge'
-import { calloutTextColor, getCalloutLayout } from './callout'
+import {
+  CALLOUT_LINE_HEIGHT,
+  calloutLines,
+  calloutTextColor,
+  getCalloutLayout,
+} from './callout'
 import { getBoard } from './layout'
 import { loadImage } from './image'
 import type {
@@ -108,9 +113,15 @@ const drawCallout = (ctx: CanvasRenderingContext2D, annotation: CalloutAnnotatio
     ctx.fill()
     ctx.fillStyle = calloutTextColor(color)
     ctx.font = `700 ${fontSize}px ui-sans-serif, system-ui, sans-serif`
-    ctx.textAlign = 'center'
+    ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
-    ctx.fillText(text, label.x + label.width / 2, label.y + label.height / 2)
+    const lines = calloutLines(text)
+    const lineHeight = fontSize * CALLOUT_LINE_HEIGHT
+    const textX = label.x + layout.padding
+    const firstLineY = label.y + label.height / 2 - (lines.length * lineHeight) / 2
+    lines.forEach((line, index) => {
+      ctx.fillText(line, textX, firstLineY + lineHeight * (index + 0.5))
+    })
   } else {
     ctx.beginPath()
     ctx.arc(label.x, label.y, layout.dotRadius, 0, Math.PI * 2)

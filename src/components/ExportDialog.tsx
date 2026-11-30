@@ -287,22 +287,22 @@ export function ExportDialog() {
           </button>
           <button
             type="button"
-            onClick={() => void handleCopy()}
-            disabled={busy !== null}
-            title="Copy PNG to clipboard"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-100 transition hover:border-zinc-600 hover:bg-zinc-800 disabled:cursor-wait disabled:opacity-60"
-          >
-            <Clipboard className="h-3.5 w-3.5" />
-            {busy === 'copy' ? 'Copying…' : copied ? 'Copied!' : 'Copy'}
-          </button>
-          <button
-            type="button"
             onClick={() => void handleExport()}
             disabled={busy !== null}
-            className="inline-flex items-center gap-1.5 rounded-md bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400 disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-100 transition hover:border-zinc-600 hover:bg-zinc-800 disabled:cursor-wait disabled:opacity-60"
           >
             <Download className="h-3.5 w-3.5" />
             {busy === 'export' ? 'Exporting…' : 'Export'}
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleCopy()}
+            disabled={busy !== null}
+            title="Copy PNG to clipboard"
+            className="inline-flex items-center gap-1.5 rounded-md bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400 disabled:cursor-wait disabled:opacity-60"
+          >
+            <Clipboard className="h-3.5 w-3.5" />
+            {busy === 'copy' ? 'Copying…' : copied ? 'Copied!' : 'Copy'}
           </button>
         </div>
       </div>

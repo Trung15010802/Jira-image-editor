@@ -1,6 +1,10 @@
 import type { KonvaEventObject } from 'konva/lib/Node'
 import { Arrow, Circle, Ellipse, Group, Rect, Text } from 'react-konva'
-import { calloutTextColor, getCalloutLayout } from '../lib/callout'
+import {
+  CALLOUT_LINE_HEIGHT,
+  calloutTextColor,
+  getCalloutLayout,
+} from '../lib/callout'
 import type { CalloutAnnotation } from '../types'
 
 export type CalloutPart = 'region' | 'label'
@@ -115,11 +119,14 @@ export function CalloutShape({
         />
       ) : null}
       <Text
+        x={layout.padding}
         text={text}
-        width={layout.label.width}
+        width={Math.max(0, layout.label.width - layout.padding * 2)}
         height={layout.label.height}
-        align="center"
+        align="left"
         verticalAlign="middle"
+        wrap="none"
+        lineHeight={CALLOUT_LINE_HEIGHT}
         fill={calloutTextColor(color)}
         fontSize={fontSize}
         fontStyle="bold"

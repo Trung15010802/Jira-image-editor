@@ -8,6 +8,8 @@ interface CalloutTextInputProps {
   onCommit: (text: string) => void
 }
 
+const MAX_ROWS = 6
+
 export function CalloutTextInput({
   left,
   top,
@@ -24,16 +26,20 @@ export function CalloutTextInput({
     onCommit(text)
   }
 
+  const rows = Math.min(MAX_ROWS, Math.max(1, value.split('\n').length))
+
   return (
     <div className="absolute z-20" style={{ left, top }}>
-      <input
+      <textarea
         autoFocus
+        rows={rows}
         value={value}
         onChange={(event) => setValue(event.target.value)}
         onBlur={() => finish(value.trim())}
         onKeyDown={(event) => {
-          if (event.key === 'Enter') {
+          if (event.key === 'Enter' && !event.shiftKey) {
             event.preventDefault()
+            finish(value.trim())
             event.currentTarget.blur()
           }
           if (event.key === 'Escape') {
@@ -42,9 +48,9 @@ export function CalloutTextInput({
             event.currentTarget.blur()
           }
         }}
-        placeholder="Label text (empty = no label)"
+        placeholder="Label text (Shift+Enter for new line)"
         style={{ color }}
-        className="w-56 rounded-md border border-indigo-500 bg-zinc-900/95 px-2.5 py-1.5 text-sm shadow-xl outline-none placeholder:text-zinc-600"
+        className="w-56 resize-none rounded-md border border-indigo-500 bg-zinc-900/95 px-2.5 py-1.5 text-sm leading-snug shadow-xl outline-none placeholder:text-zinc-600"
       />
     </div>
   )

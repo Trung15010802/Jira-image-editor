@@ -10,6 +10,7 @@ export interface CalloutRect {
 
 export interface CalloutLayout {
   label: CalloutRect
+  padding: number
   dotRadius: number
   arrow: number[]
   bounds: CalloutRect
@@ -24,12 +25,21 @@ export const calloutStrokeWidth = (imageWidth: number) =>
 export const calloutTextColor = (color: string) =>
   color.toLowerCase() === '#ffffff' ? '#0a0a0a' : '#ffffff'
 
+export const CALLOUT_LINE_HEIGHT = 1.25
+
+export const calloutLines = (text: string) =>
+  text.replace(/\r\n?/g, '\n').split('\n')
+
 export const labelMetrics = (text: string, fontSize: number) => {
   const padding = Math.round(fontSize * 0.5)
+  const lines = calloutLines(text)
+  const maxLength = lines.reduce((max, line) => Math.max(max, line.length), 0)
   return {
     padding,
-    width: Math.round(text.length * fontSize * 0.6 + padding * 2),
-    height: Math.round(fontSize + padding * 2),
+    width: Math.round(maxLength * fontSize * 0.6 + padding * 2),
+    height: Math.round(
+      lines.length * fontSize * CALLOUT_LINE_HEIGHT + padding * 2,
+    ),
   }
 }
 
@@ -64,6 +74,7 @@ export const getCalloutLayout = (annotation: CalloutAnnotation): CalloutLayout =
     annotation
   const hasText = text.trim().length > 0
   const metrics = hasText ? labelMetrics(text, fontSize) : null
+  const padding = Math.round(fontSize * 0.5)
   const label: CalloutRect = {
     x: labelX,
     y: labelY,
@@ -97,6 +108,7 @@ export const getCalloutLayout = (annotation: CalloutAnnotation): CalloutLayout =
 
   return {
     label,
+    padding,
     dotRadius,
     arrow,
     bounds: { x: minX, y: minY, width: maxX - minX, height: maxY - minY },
