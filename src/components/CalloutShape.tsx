@@ -129,7 +129,6 @@ export function CalloutShape({
         lineHeight={CALLOUT_LINE_HEIGHT}
         fill={calloutTextColor(color)}
         fontSize={fontSize}
-        fontStyle="bold"
         fontFamily="ui-sans-serif, system-ui, sans-serif"
         listening={false}
       />

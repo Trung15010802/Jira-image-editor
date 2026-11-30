@@ -17,7 +17,10 @@ export interface CalloutLayout {
 }
 
 export const calloutFontSize = (imageWidth: number) =>
-  Math.max(16, Math.round(imageWidth / 40))
+  Math.max(14, Math.round(imageWidth / 50))
+
+export const calloutPadding = (fontSize: number) =>
+  Math.max(4, Math.round(fontSize * 0.34))
 
 export const calloutStrokeWidth = (imageWidth: number) =>
   Math.max(3, Math.round(imageWidth / 400))
@@ -27,16 +30,41 @@ export const calloutTextColor = (color: string) =>
 
 export const CALLOUT_LINE_HEIGHT = 1.25
 
+const CALLOUT_FONT_FAMILY = 'ui-sans-serif, system-ui, sans-serif'
+
+const measureCache = new Map<string, number>()
+let measureContext: CanvasRenderingContext2D | null = null
+
+const measureLineWidth = (line: string, fontSize: number) => {
+  if (!line) return 0
+  const key = `${fontSize}:${line}`
+  const cached = measureCache.get(key)
+  if (cached !== undefined) return cached
+  const fallback = line.length * fontSize * 0.58
+  if (!measureContext && typeof document !== 'undefined') {
+    measureContext = document.createElement('canvas').getContext('2d')
+  }
+  if (!measureContext) return fallback
+  measureContext.font = `400 ${fontSize}px ${CALLOUT_FONT_FAMILY}`
+  const width = measureContext.measureText(line).width
+  if (measureCache.size > 500) measureCache.clear()
+  measureCache.set(key, width)
+  return width
+}
+
 export const calloutLines = (text: string) =>
   text.replace(/\r\n?/g, '\n').split('\n')
 
 export const labelMetrics = (text: string, fontSize: number) => {
-  const padding = Math.round(fontSize * 0.5)
+  const padding = calloutPadding(fontSize)
   const lines = calloutLines(text)
-  const maxLength = lines.reduce((max, line) => Math.max(max, line.length), 0)
+  const contentWidth = lines.reduce(
+    (max, line) => Math.max(max, measureLineWidth(line, fontSize)),
+    0,
+  )
   return {
     padding,
-    width: Math.round(maxLength * fontSize * 0.6 + padding * 2),
+    width: Math.round(contentWidth + padding * 2),
     height: Math.round(
       lines.length * fontSize * CALLOUT_LINE_HEIGHT + padding * 2,
     ),
@@ -74,7 +102,7 @@ export const getCalloutLayout = (annotation: CalloutAnnotation): CalloutLayout =
     annotation
   const hasText = text.trim().length > 0
   const metrics = hasText ? labelMetrics(text, fontSize) : null
-  const padding = Math.round(fontSize * 0.5)
+  const padding = calloutPadding(fontSize)
   const label: CalloutRect = {
     x: labelX,
     y: labelY,

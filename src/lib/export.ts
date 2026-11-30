@@ -112,7 +112,7 @@ const drawCallout = (ctx: CanvasRenderingContext2D, annotation: CalloutAnnotatio
     roundRectPath(ctx, label.x, label.y, label.width, label.height, label.height * 0.28)
     ctx.fill()
     ctx.fillStyle = calloutTextColor(color)
-    ctx.font = `700 ${fontSize}px ui-sans-serif, system-ui, sans-serif`
+    ctx.font = `400 ${fontSize}px ui-sans-serif, system-ui, sans-serif`
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
     const lines = calloutLines(text)
