@@ -64,7 +64,7 @@ export const labelMetrics = (text: string, fontSize: number) => {
   )
   return {
     padding,
-    width: Math.round(contentWidth + padding * 2),
+    width: Math.ceil(contentWidth + padding * 2),
     height: Math.round(
       lines.length * fontSize * CALLOUT_LINE_HEIGHT + padding * 2,
     ),

@@ -121,7 +121,6 @@ export function CalloutShape({
       <Text
         x={layout.padding}
         text={text}
-        width={Math.max(0, layout.label.width - layout.padding * 2)}
         height={layout.label.height}
         align="left"
         verticalAlign="middle"
